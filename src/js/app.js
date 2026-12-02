@@ -45,7 +45,8 @@ export const DEFAULT_APP_STATE = Object.freeze({
       sistem: 'Hybrid Offgrid',
       persenCover: 100,
       panelWp: 615,
-      batteryUnitKwh: 5
+      batteryUnitKwh: 5,
+      sunHour: 3
     },
     residential: {
       powerVa: 2200,

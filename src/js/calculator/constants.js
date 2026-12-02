@@ -515,8 +515,15 @@ export function getBatteryConfigurationOptions(totalKwh) {
   return options;
 }
 
+export const HYBRID_SUN_HOUR_OPTIONS = Object.freeze([
+  { value: 3, label: '3 jam', sub: 'PSH / hari' },
+  { value: 3.5, label: '3.5 jam', sub: 'PSH / hari' },
+  { value: 4, label: '4 jam', sub: 'PSH / hari' },
+  { value: 4.5, label: '4.5 jam', sub: 'PSH / hari' }
+]);
+
 export const HYBRID_TECH_CONFIG = Object.freeze({
-  PSH_HOURS: 3.8,               // Peak Sun Hours rata-rata Indonesia (jam/hari)
+  PSH_HOURS: 3,                 // Default Peak Sun Hours (jam/hari) - pilihan: 3, 3.5, 4, 4.5
   PERFORMANCE_RATIO: 0.82,      // Efisiensi sistem keseluruhan (82%)
   PANEL_WP_DEFAULT: 615,        // Kapasitas default modul surya (615 Wp)
   PANEL_WP: 615,                // Fallback default

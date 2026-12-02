@@ -47,6 +47,7 @@ export function getHeroCardHtml({ mode, input, result }) {
     const persenSiang = result.inputs?.persenSiang ?? 40;
     const persenMalam = result.inputs?.persenMalam ?? 60;
     const targetKwhHari = result.energy?.targetKwhHari || 0;
+    const sunHour = result.pv?.pshJam || 3;
 
     eyebrow = 'REKOMENDASI KAPASITAS PLTS HYBRID-OFFGRID';
     badgeText = `${persenCover}% dari PLTS`;
@@ -59,7 +60,7 @@ export function getHeroCardHtml({ mode, input, result }) {
     `;
 
     subtextHtml = `
-      Supply target <strong class="text-on-dark font-bold">${formatNumber(targetKwhHari, 2)} kWh/hari</strong> (${persenSiang}% siang / ${persenMalam}% malam) dicover ${persenCover}% dari PLTS dengan Hybrid Inverter <strong class="text-on-dark font-bold">${inverterKw} kW</strong>, Baterai <strong class="text-on-dark font-bold">${formatNumber(batteryKwh, 0)} kWh</strong> (${batteryDesc}), dan estimasi luas atap <strong class="text-on-dark font-bold">± ${formatNumber(luasAtap, 1)} m²</strong>.
+      Supply target <strong class="text-on-dark font-bold">${formatNumber(targetKwhHari, 2)} kWh/hari</strong> (${persenSiang}% siang / ${persenMalam}% malam) dicover ${persenCover}% dari PLTS pada <strong class="text-on-dark font-bold">Sun Hour ${sunHour} jam/hari</strong> dengan Hybrid Inverter <strong class="text-on-dark font-bold">${inverterKw} kW</strong>, Baterai <strong class="text-on-dark font-bold">${formatNumber(batteryKwh, 0)} kWh</strong> (${batteryDesc}), dan estimasi luas atap <strong class="text-on-dark font-bold">± ${formatNumber(luasAtap, 1)} m²</strong>.
     `;
 
     specs = [

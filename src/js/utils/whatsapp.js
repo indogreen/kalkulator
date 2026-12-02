@@ -30,6 +30,7 @@ export function generateWhatsAppMessage(mode, input = {}, result = {}) {
     const persenSiang = result.inputs?.persenSiang ?? input.persenSiang ?? 40;
     const persenMalam = result.inputs?.persenMalam ?? (100 - persenSiang);
     const persenCover = result.inputs?.persenCover ?? input.persenCover ?? 100;
+    const sunHour = result.pv?.pshJam ?? result.inputs?.sunHour ?? input.sunHour ?? 3;
     const targetKwhHari = `${formatNumber(result.energy?.targetKwhHari || 0, 2)} kWh/hari`;
     const pvKwp = `${formatNumber(result.pv?.kapasitasPvKwp || 0, 2)} kWp`;
     const jumlahPanel = result.pv?.jumlahPanel || 0;
@@ -54,6 +55,7 @@ export function generateWhatsAppMessage(mode, input = {}, result = {}) {
       `- Biaya Listrik Bulanan: ${monthlyBill} / bulan`,
       `- Proporsi Beban: Siang ${persenSiang}% / Malam ${persenMalam}%`,
       `- Target Dicover PLTS: ${persenCover}% (${targetKwhHari})`,
+      `- Sun Hour (PSH): ${sunHour} jam/hari`,
       `- Rekomendasi Kapasitas PV: ${pvKwp} (${jumlahPanel} Panel @ ${panelWp} Wp)`,
       `- Estimasi Kebutuhan Luas Atap: ± ${luasAtap} m² (Dimensi ${panelDim} per panel)`,
       `- Rekomendasi Hybrid Inverter: ${inverterKw}`,

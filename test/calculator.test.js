@@ -545,20 +545,21 @@ describe('Unified Hybrid Off-Grid Engine (hybrid.js)', () => {
     assert.equal(result.energy.kwhSiangHari, 23.07);
     assert.equal(result.energy.kwhMalamHari, 34.61);
 
-    // PV Sizing: ceil((57.6821 / (3.8 * 0.82)) * 1000 / 615) = 31 panel -> 19.07 kWp
-    assert.equal(result.pv.jumlahPanel, 31);
-    assert.equal(result.pv.kapasitasPvKwp, 19.07);
+    // PV Sizing (default Sun Hour 3 jam): ceil((57.6821 / (3 * 0.82)) * 1000 / 615) = 39 panel -> 23.98 kWp
+    assert.equal(result.inputs.sunHour, 3);
+    assert.equal(result.pv.jumlahPanel, 39);
+    assert.equal(result.pv.kapasitasPvKwp, 23.98);
     assert.equal(result.pv.panelWp, 615);
     assert.equal(result.pv.panelWidthM, 1.2);
     assert.equal(result.pv.panelLengthM, 2.4);
-    assert.equal(result.pv.luasNetM2, 89.28);
-    assert.equal(result.pv.luasAtapM2, 90.2); // 89.28 * 1.01 = 90.17 -> 90.2 m²
-    assert.equal(result.pv.pshJam, 3.8);
+    assert.equal(result.pv.luasNetM2, 112.32);
+    assert.equal(result.pv.luasAtapM2, 113.4); // 112.32 * 1.01 = 113.44 -> 113.4 m²
+    assert.equal(result.pv.pshJam, 3);
     assert.equal(result.pv.performanceRatio, 0.82);
 
-    // Inverter Sizing: max(19.07 * 0.85, 57.6821 / 4.5) = 16.21 kW -> 20 kW standar
-    assert.equal(result.inverter.kapasitasInverterKw, 20);
-    assert.equal(result.inverter.kapasitasInverterW, 20000);
+    // Inverter Sizing: max(23.99 * 0.85, 57.6821 / 4.5) = 20.39 kW -> 25 kW standar
+    assert.equal(result.inverter.kapasitasInverterKw, 25);
+    assert.equal(result.inverter.kapasitasInverterW, 25000);
 
     // Battery Sizing (default unit 5 kWh): ceil((34.609 / (0.85 * 0.95)) / 5) * 5 = 45 kWh
     assert.equal(result.battery.jumlahModulBattery, 9);
@@ -658,40 +659,76 @@ describe('Unified Hybrid Off-Grid Engine (hybrid.js)', () => {
     // 1. 550 Wp
     const res550 = calculateHybridOffGrid({ ...baseParams, panelWp: 550 });
     assert.equal(res550.pv.panelWp, 550);
-    assert.equal(res550.pv.jumlahPanel, 34);
-    assert.equal(res550.pv.kapasitasPvKwp, 18.70);
-    assert.equal(res550.pv.luasAtapM2, 98.9);
+    assert.equal(res550.pv.jumlahPanel, 43);
+    assert.equal(res550.pv.kapasitasPvKwp, 23.65);
+    assert.equal(res550.pv.luasAtapM2, 125.1);
 
     // 2. 610 Wp (Spesifikasi eksplisit: 1.2m x 2.4m, margin 1%)
     const res610 = calculateHybridOffGrid({ ...baseParams, panelWp: 610 });
     assert.equal(res610.pv.panelWp, 610);
     assert.equal(res610.pv.panelWidthM, 1.2);
     assert.equal(res610.pv.panelLengthM, 2.4);
-    assert.equal(res610.pv.jumlahPanel, 31);
-    assert.equal(res610.pv.kapasitasPvKwp, 18.91);
-    assert.equal(res610.pv.luasNetM2, 89.28);
-    assert.equal(res610.pv.luasAtapM2, 90.2);
+    assert.equal(res610.pv.jumlahPanel, 39);
+    assert.equal(res610.pv.kapasitasPvKwp, 23.79);
+    assert.equal(res610.pv.luasNetM2, 112.32);
+    assert.equal(res610.pv.luasAtapM2, 113.4);
 
     // 3. 615 Wp (Default)
     const res615 = calculateHybridOffGrid({ ...baseParams, panelWp: 615 });
     assert.equal(res615.pv.panelWp, 615);
-    assert.equal(res615.pv.jumlahPanel, 31);
-    assert.equal(res615.pv.kapasitasPvKwp, 19.07);
-    assert.equal(res615.pv.luasAtapM2, 90.2);
+    assert.equal(res615.pv.jumlahPanel, 39);
+    assert.equal(res615.pv.kapasitasPvKwp, 23.98);
+    assert.equal(res615.pv.luasAtapM2, 113.4);
 
     // 4. 620 Wp
     const res620 = calculateHybridOffGrid({ ...baseParams, panelWp: 620 });
     assert.equal(res620.pv.panelWp, 620);
-    assert.equal(res620.pv.jumlahPanel, 30);
-    assert.equal(res620.pv.kapasitasPvKwp, 18.60);
-    assert.equal(res620.pv.luasAtapM2, 87.3);
+    assert.equal(res620.pv.jumlahPanel, 38);
+    assert.equal(res620.pv.kapasitasPvKwp, 23.56);
+    assert.equal(res620.pv.luasAtapM2, 110.5);
 
     // 5. 720 Wp
     const res720 = calculateHybridOffGrid({ ...baseParams, panelWp: 720 });
     assert.equal(res720.pv.panelWp, 720);
-    assert.equal(res720.pv.jumlahPanel, 26);
-    assert.equal(res720.pv.kapasitasPvKwp, 18.72);
-    assert.equal(res720.pv.luasAtapM2, 75.6);
+    assert.equal(res720.pv.jumlahPanel, 33);
+    assert.equal(res720.pv.kapasitasPvKwp, 23.76);
+    assert.equal(res720.pv.luasAtapM2, 96.0);
+  });
+
+  test('Variasi Pilihan Sun Hour (3, 3.5, 4, 4.5 jam)', () => {
+    const baseParams = {
+      kategori: 'Residential',
+      dayaId: 'R1-1300',
+      biayaBulanan: 2500000,
+      persenSiang: 40,
+      persenCover: 100,
+      panelWp: 615
+    };
+
+    const res3 = calculateHybridOffGrid({ ...baseParams, sunHour: 3 });
+    assert.equal(res3.inputs.sunHour, 3);
+    assert.equal(res3.pv.pshJam, 3);
+    assert.equal(res3.pv.jumlahPanel, 39);
+
+    const res35 = calculateHybridOffGrid({ ...baseParams, sunHour: 3.5 });
+    assert.equal(res35.inputs.sunHour, 3.5);
+    assert.equal(res35.pv.pshJam, 3.5);
+    assert.equal(res35.pv.jumlahPanel, 33);
+
+    const res4 = calculateHybridOffGrid({ ...baseParams, sunHour: 4 });
+    assert.equal(res4.inputs.sunHour, 4);
+    assert.equal(res4.pv.pshJam, 4);
+    assert.equal(res4.pv.jumlahPanel, 29);
+
+    const res45 = calculateHybridOffGrid({ ...baseParams, sunHour: 4.5 });
+    assert.equal(res45.inputs.sunHour, 4.5);
+    assert.equal(res45.pv.pshJam, 4.5);
+    assert.equal(res45.pv.jumlahPanel, 26);
+
+    // Semakin tinggi Sun Hour, semakin sedikit jumlah panel yang dibutuhkan
+    assert.ok(res3.pv.jumlahPanel > res35.pv.jumlahPanel);
+    assert.ok(res35.pv.jumlahPanel > res4.pv.jumlahPanel);
+    assert.ok(res4.pv.jumlahPanel > res45.pv.jumlahPanel);
   });
 
   test('Kategori Bisnis & Tarif Bersubsidi / Non-Subsidi', () => {

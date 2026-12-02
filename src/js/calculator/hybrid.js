@@ -3,7 +3,7 @@
  * Solar Energy Calculator - Unified PLTS Hybrid Off-Grid Sizing Engine
  *
  * Compliant with:
- * - Hybrid Off-Grid Sizing Formula (PSH 3.8 jam/hari, PR 82%, Panel 550 Wp)
+ * - Hybrid Off-Grid Sizing Formula (Sun Hour 3–4.5 jam/hari, PR 82%, Panel 550–720 Wp)
  * - Standard Hybrid Off-Grid Inverter sizing table (3 kW - 100 kW+)
  * - LiFePO4 Battery Bank sizing (DoD 85%, Efficiency 95%, Modular 5.12 kWh)
  * - PLN Tariff Table Triwulan IV 2026 (Residential R-1..R-3 & Bisnis B-1..B-3)
@@ -12,6 +12,7 @@
 
 import {
   HYBRID_TECH_CONFIG,
+  HYBRID_SUN_HOUR_OPTIONS,
   getHybridTariffOption,
   getHybridSolarPanel,
   getBatteryConfigurationOptions
@@ -42,6 +43,7 @@ function resolveStandardInverterKw(minInverterReq) {
  * @param {number} [params.persenCover=100] - Target persentase kebutuhan listrik dicover PLTS (25, 50, 75, 100)
  * @param {number|string} [params.panelWp=615] - Pilihan kapasitas modul surya (550, 610, 615, 620, 720 Wp)
  * @param {number} [params.batteryUnitKwh=5] - Pilihan kapasitas 1 unit baterai (5, 10, atau 15 kWh)
+ * @param {number} [params.sunHour=3] - Pilihan Sun Hour / Peak Sun Hours (3, 3.5, 4, atau 4.5 jam/hari)
  * @returns {Object} Hasil kalkulasi teknis terstruktur
  */
 export function calculateHybridOffGrid(params = {}) {
@@ -54,6 +56,10 @@ export function calculateHybridOffGrid(params = {}) {
   const batteryUnitKwh = validBatteryUnits.includes(Number(params.batteryUnitKwh))
     ? Number(params.batteryUnitKwh)
     : HYBRID_TECH_CONFIG.BATTERY_MODULE_KWH;
+
+  const validSunHours = HYBRID_SUN_HOUR_OPTIONS.map(opt => opt.value);
+  const rawSunHour = Number(params.sunHour);
+  const sunHour = validSunHours.includes(rawSunHour) ? rawSunHour : HYBRID_TECH_CONFIG.PSH_HOURS;
 
   const rawBiaya = Number(params.biayaBulanan);
   const biayaBulanan = isNaN(rawBiaya) ? 0 : Math.max(0, rawBiaya);
@@ -90,7 +96,7 @@ export function calculateHybridOffGrid(params = {}) {
   let luasNetM2 = 0;
   let luasAtapM2 = 0;
   if (targetKwhHari > 0) {
-    const rawPvKwp = targetKwhHari / (HYBRID_TECH_CONFIG.PSH_HOURS * HYBRID_TECH_CONFIG.PERFORMANCE_RATIO);
+    const rawPvKwp = targetKwhHari / (sunHour * HYBRID_TECH_CONFIG.PERFORMANCE_RATIO);
     jumlahPanel = Math.max(1, Math.ceil((rawPvKwp * 1000) / panelWp));
     kapasitasPvKwp = Number(((jumlahPanel * panelWp) / 1000).toFixed(2));
     luasNetM2 = Number((jumlahPanel * panelConfig.areaM2).toFixed(2));
@@ -156,7 +162,8 @@ export function calculateHybridOffGrid(params = {}) {
       sistem,
       persenCover,
       panelWp,
-      batteryUnitKwh
+      batteryUnitKwh,
+      sunHour
     },
     energy: {
       totalKwhBulan: Number(totalKwhBulan.toFixed(2)),
@@ -175,7 +182,7 @@ export function calculateHybridOffGrid(params = {}) {
       panelAreaM2: panelConfig.areaM2,
       luasNetM2,
       luasAtapM2,
-      pshJam: HYBRID_TECH_CONFIG.PSH_HOURS,
+      pshJam: sunHour,
       performanceRatio: HYBRID_TECH_CONFIG.PERFORMANCE_RATIO
     },
     inverter: {

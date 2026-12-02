@@ -18,10 +18,10 @@
     "semantic_hash": "143c8197a0f520003e1963368c536b9a"
   },
   ".github/workflows/ci.yml": {
-    "mtime": 1795669450.785241,
-    "seen": 1795772998.315827,
-    "ast_hash": "15104e8b53a54000e5b010ab16d5590f",
-    "semantic_hash": "15104e8b53a54000e5b010ab16d5590f"
+    "mtime": 1795863909.9197376,
+    "seen": 1796198837.684334,
+    "ast_hash": "e5bf03a392592ab4ea4e64b5d314b851",
+    "semantic_hash": ""
   },
   "package.json": {
     "mtime": 1795775945.5081933,
@@ -48,10 +48,10 @@
     "semantic_hash": ""
   },
   "src/js/app.js": {
-    "mtime": 1795694134.7220216,
-    "seen": 1795772998.315831,
-    "ast_hash": "73e5ad10251a955f1b4eb94fb3289155",
-    "semantic_hash": "73e5ad10251a955f1b4eb94fb3289155"
+    "mtime": 1796198898.5676272,
+    "seen": 1796198983.035601,
+    "ast_hash": "feb04819e7151b487d0c39500dd84800",
+    "semantic_hash": ""
   },
   "src/js/calculator/battery.js": {
     "mtime": 1795595976.7193847,
@@ -66,16 +66,16 @@
     "semantic_hash": "94463f58495d67554bcfd5b407e3092e"
   },
   "src/js/calculator/constants.js": {
-    "mtime": 1795751010.5612621,
-    "seen": 1795772998.315833,
-    "ast_hash": "3621e4c99fcaad7e10131000b7628bd4",
-    "semantic_hash": "3621e4c99fcaad7e10131000b7628bd4"
+    "mtime": 1796198897.1729586,
+    "seen": 1796198983.035604,
+    "ast_hash": "252d9408174481398aca4b70bfed123e",
+    "semantic_hash": ""
   },
   "src/js/calculator/hybrid.js": {
-    "mtime": 1795751451.3983972,
-    "seen": 1795772998.315834,
-    "ast_hash": "ccda89799b3f9ca9a17130d0622d7160",
-    "semantic_hash": "ccda89799b3f9ca9a17130d0622d7160"
+    "mtime": 1796198899.9369247,
+    "seen": 1796198983.035604,
+    "ast_hash": "be8c24ab289ec321be5429d834a7891e",
+    "semantic_hash": ""
   },
   "src/js/calculator/pjuts.js": {
     "mtime": 1795598390.464504,
@@ -102,10 +102,10 @@
     "semantic_hash": "177dde43e903eefb827756340c6bd8e8"
   },
   "src/js/components/forms/hybridForm.js": {
-    "mtime": 1795751281.9674592,
-    "seen": 1795772998.315837,
-    "ast_hash": "1b240e164a62d943fd054ba5b4faeafd",
-    "semantic_hash": "1b240e164a62d943fd054ba5b4faeafd"
+    "mtime": 1796198676.3657157,
+    "seen": 1796198837.6843462,
+    "ast_hash": "11d9111516757a9926c098c2a8f8d25d",
+    "semantic_hash": ""
   },
   "src/js/components/forms/pjutsForm.js": {
     "mtime": 1795681628.929292,
@@ -150,10 +150,10 @@
     "semantic_hash": "f56d981676f9e3a404d55901461a094d"
   },
   "src/js/components/results/heroCard.js": {
-    "mtime": 1795751290.117136,
-    "seen": 1795772998.315845,
-    "ast_hash": "f2d8d3303a97dd5bd5b49a99027c09f5",
-    "semantic_hash": "f2d8d3303a97dd5bd5b49a99027c09f5"
+    "mtime": 1796198901.638207,
+    "seen": 1796198983.035615,
+    "ast_hash": "2c62e38aff5a36e58e2e908844b2c6f4",
+    "semantic_hash": ""
   },
   "src/js/components/results/index.js": {
     "mtime": 1795668164.872398,
@@ -162,10 +162,10 @@
     "semantic_hash": "4c8564bd8dbf8b8c9990d0121d16da90"
   },
   "src/js/components/results/kpiGrid.js": {
-    "mtime": 1795751304.1249828,
-    "seen": 1795772998.315846,
-    "ast_hash": "160b4581c6337a7249bda30c09f80260",
-    "semantic_hash": "160b4581c6337a7249bda30c09f80260"
+    "mtime": 1796198903.5791273,
+    "seen": 1796198983.035618,
+    "ast_hash": "faccb9c88b474d7f5dad51015f2e1bce",
+    "semantic_hash": ""
   },
   "src/js/components/results/regulatoryNote.js": {
     "mtime": 1795597849.735776,
@@ -204,10 +204,10 @@
     "semantic_hash": "4bb7bc26f989235e903e047ec779a845"
   },
   "src/js/utils/whatsapp.js": {
-    "mtime": 1795751330.281104,
-    "seen": 1795772998.31585,
-    "ast_hash": "ad23ebc28b94e6ce49e3d84b416b188f",
-    "semantic_hash": "ad23ebc28b94e6ce49e3d84b416b188f"
+    "mtime": 1796198905.0578337,
+    "seen": 1796198983.0356228,
+    "ast_hash": "eccf6ca26c0ae7b77407f434a10fd2c2",
+    "semantic_hash": ""
   },
   "tailwind.config.js": {
     "mtime": 1795595199.965545,
@@ -216,16 +216,16 @@
     "semantic_hash": "c92c6284dea9016476da6fcaf6196db8"
   },
   "test/calculator.test.js": {
-    "mtime": 1795751480.8100111,
-    "seen": 1795772998.315851,
-    "ast_hash": "e448d43a7cfde4a5a53b6791c7de6c0e",
-    "semantic_hash": "e448d43a7cfde4a5a53b6791c7de6c0e"
+    "mtime": 1796198966.3690336,
+    "seen": 1796198983.035625,
+    "ast_hash": "467b786ee1f76b36fe9a7b79ad63476b",
+    "semantic_hash": ""
   },
   "test/orchestration.test.js": {
-    "mtime": 1795751412.4206889,
-    "seen": 1795772998.315852,
-    "ast_hash": "e892adb89f10c72ddc4e60ecdaeb11f0",
-    "semantic_hash": "e892adb89f10c72ddc4e60ecdaeb11f0"
+    "mtime": 1796198931.8917096,
+    "seen": 1796198983.035626,
+    "ast_hash": "5cb00544997851ad288f59b1ab5e245a",
+    "semantic_hash": ""
   },
   "test/qa-accessibility.test.js": {
     "mtime": 1795776663.2748108,
@@ -234,16 +234,16 @@
     "semantic_hash": ""
   },
   "test/results.test.js": {
-    "mtime": 1795694423.4561377,
-    "seen": 1795772998.315853,
-    "ast_hash": "ef32ebfba71848de753b2594b47e682d",
-    "semantic_hash": "ef32ebfba71848de753b2594b47e682d"
+    "mtime": 1796198967.4346328,
+    "seen": 1796198983.0356271,
+    "ast_hash": "d8ba9413147f278b7434658762318068",
+    "semantic_hash": ""
   },
   "test/utils.test.js": {
-    "mtime": 1795694423.4743528,
-    "seen": 1795772998.315854,
-    "ast_hash": "3712a570d3649d2f5d25f39b96e9cda9",
-    "semantic_hash": "3712a570d3649d2f5d25f39b96e9cda9"
+    "mtime": 1796198968.306811,
+    "seen": 1796198983.035628,
+    "ast_hash": "4bec86ad1e542ac524739494b7d3c143",
+    "semantic_hash": ""
   },
   ".agents/skills/conventional-commit-review/SKILL.md": {
     "mtime": 1793749856.069998,
@@ -1566,9 +1566,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795669453.165788,
-    "seen": 1795776002.987697,
-    "ast_hash": "605021d74254d3c919b8ebe8a359b1c0",
+    "mtime": 1796198603.042296,
+    "seen": 1796198837.684534,
+    "ast_hash": "98a962b7221fd49338cb49ee44ecbc73",
     "semantic_hash": ""
   },
   "docs/IMPLEMENTATION_PLAN.md": {
@@ -1587,6 +1587,12 @@
     "mtime": 1795161436.67539,
     "seen": 1795776002.987699,
     "ast_hash": "9f76757ff68ac5c68a8f66c6026bbfef",
+    "semantic_hash": ""
+  },
+  ".github/workflows/cd.yml": {
+    "mtime": 1795863905.035994,
+    "seen": 1796198837.6843321,
+    "ast_hash": "f964d86f12b8e747de0f3cad10490188",
     "semantic_hash": ""
   },
   "package-lock.json": {

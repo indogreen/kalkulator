@@ -90,9 +90,10 @@ describe('Reactive State Orchestration (Phase 7)', () => {
     setActiveMode('hybrid');
     const hybridResult = calculateCurrentResult();
     assert.equal(hybridResult.mode, 'hybrid');
-    assert.equal(hybridResult.pv.jumlahPanel, 13);
+    assert.equal(hybridResult.pv.jumlahPanel, 16);
     assert.equal(hybridResult.pv.panelWp, 615);
-    assert.equal(hybridResult.inverter.kapasitasInverterKw, 8);
+    assert.equal(hybridResult.pv.pshJam, 3);
+    assert.equal(hybridResult.inverter.kapasitasInverterKw, 10);
     assert.equal(hybridResult.battery.jumlahModulBattery, 4);
 
     // 1. Residensial (Arsip)
@@ -410,6 +411,12 @@ describe('Hybrid Form Component (hybridForm.js)', () => {
     const bat20 = createMockEl('radio-bat-20', '20');
     radioGroups.batteryUnitKwh = [bat5, bat10, bat20];
 
+    const sun3 = createMockEl('radio-sunhour-3', '3');
+    const sun35 = createMockEl('radio-sunhour-3_5', '3.5');
+    const sun4 = createMockEl('radio-sunhour-4', '4');
+    const sun45 = createMockEl('radio-sunhour-4_5', '4.5');
+    radioGroups.sunHour = [sun3, sun35, sun4, sun45];
+
     const mockContainer = {
       innerHTML: '',
       querySelector(selector) {
@@ -421,6 +428,7 @@ describe('Hybrid Form Component (hybridForm.js)', () => {
         if (selector === 'input[name="persenCover"]') return radioGroups.persenCover;
         if (selector === 'input[name="panelWp"]') return radioGroups.panelWp;
         if (selector === 'input[name="batteryUnitKwh"]') return radioGroups.batteryUnitKwh;
+        if (selector === 'input[name="sunHour"]') return radioGroups.sunHour;
         return [];
       }
     };
@@ -433,6 +441,11 @@ describe('Hybrid Form Component (hybridForm.js)', () => {
     assert.ok(mockContainer.innerHTML.includes('5. Sistem PLTS'));
     assert.ok(mockContainer.innerHTML.includes('6. Support PLTS'));
     assert.ok(mockContainer.innerHTML.includes('7. Pilihan Solar Panel'));
+    assert.ok(mockContainer.innerHTML.includes('8. Sun Hour'));
+    assert.ok(mockContainer.innerHTML.includes('3 jam'));
+    assert.ok(mockContainer.innerHTML.includes('3.5 jam'));
+    assert.ok(mockContainer.innerHTML.includes('4 jam'));
+    assert.ok(mockContainer.innerHTML.includes('4.5 jam'));
 
     // Test input siang 30% -> malam otomatis 70%, slider 30
     listeners['input-hybrid-day-percent:input']({ target: { value: '30' } });
@@ -471,5 +484,11 @@ describe('Hybrid Form Component (hybridForm.js)', () => {
     bat5.checked = false;
     listeners['radio-bat-10:change']();
     assert.equal(capturedState.batteryUnitKwh, 10);
+
+    // Test pilih Sun Hour 3.5 jam
+    sun35.checked = true;
+    sun4.checked = false;
+    listeners['radio-sunhour-3_5:change']();
+    assert.equal(capturedState.sunHour, 3.5);
   });
 });
