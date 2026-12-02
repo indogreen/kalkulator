@@ -1,12 +1,12 @@
 /**
  * PT. Indogreen Technology And Management
- * Form Component: Unified PLTS Hybrid Off-Grid (7-Step Input)
+ * Form Component: Unified PLTS Hybrid Off-Grid (8-Step Input)
  *
  * Compliant with:
  * - INDOGREEN Design System (DESIGN.md): 2px radius (rounded-sm), flat CAD styling, >= 44px touch targets
  * - Modern Web Guidance: Semantic <fieldset>/<legend>, type="text" + inputmode="numeric",
  *   post-interaction validation on blur, native labeled <input type="range"> with progress var sync
- * - 7 Steps:
+ * - 8 Steps:
  *   1. Kategori Peruntukan (Residential / Bisnis)
  *   2. Daya PLN (Dynamic PLN 2026 tariffs + Subsidi/Non-Subsidi badge)
  *   3. Biaya Listrik per Bulan (Formatted Rp + Quick chips + Live kWh preview)
@@ -14,6 +14,7 @@
  *   5. Sistem PLTS (Hybrid Offgrid active info card)
  *   6. Support PLTS (25% / 50% / 75% / 100%)
  *   7. Pilihan Solar Panel (550, 610, 615 Default, 620, 720 Wp)
+ *   8. Sun Hour (3, 3.5, 4, 4.5 jam/hari)
  */
 
 import {
@@ -21,6 +22,7 @@ import {
   HYBRID_PLN_TARIFFS,
   HYBRID_SOLAR_PANELS,
   HYBRID_BATTERY_UNITS,
+  HYBRID_SUN_HOUR_OPTIONS,
   getHybridTariffOption,
   getHybridSolarPanel,
   getBatteryConfigurationOptions
@@ -98,7 +100,7 @@ export function renderBatteryOptionCards(options, selectedUnitKwh) {
 }
 
 /**
- * Render formulir 7-langkah PLTS Hybrid Off-Grid ke dalam kontainer DOM
+ * Render formulir 8-langkah PLTS Hybrid Off-Grid ke dalam kontainer DOM
  *
  * @param {HTMLElement} container - Kontainer target DOM
  * @param {Object} state - State parameter saat ini
@@ -123,6 +125,9 @@ export function renderHybridForm(container, state = {}, onChange = () => {}) {
   const persenCover = [25, 50, 75, 100].includes(Number(state.persenCover))
     ? Number(state.persenCover)
     : 100;
+  const sunHour = HYBRID_SUN_HOUR_OPTIONS.some(opt => opt.value === Number(state.sunHour))
+    ? Number(state.sunHour)
+    : HYBRID_TECH_CONFIG.PSH_HOURS;
 
   const current = {
     kategori,
@@ -133,7 +138,8 @@ export function renderHybridForm(container, state = {}, onChange = () => {}) {
     sistem: state.sistem || 'Hybrid Offgrid',
     persenCover,
     panelWp: panelObj.wp,
-    batteryUnitKwh
+    batteryUnitKwh,
+    sunHour
   };
 
   const tariffList = HYBRID_PLN_TARIFFS[current.kategori];
@@ -490,6 +496,50 @@ export function renderHybridForm(container, state = {}, onChange = () => {}) {
         </fieldset>
       </div>
 
+      <!-- 8. Sun Hour -->
+      <div class="pt-4 border-t border-hairline">
+        <fieldset class="flex flex-col gap-2.5 border-0 p-0 m-0">
+          <div class="flex items-center justify-between gap-2">
+            <legend class="text-sm font-semibold text-ink mb-0.5">
+              8. Sun Hour
+            </legend>
+            <span class="text-[11px] font-bold px-2 py-0.5 bg-surface-soft border border-hairline rounded-sm text-primary-dark">
+              Peak Sun Hours
+            </span>
+          </div>
+
+          <div class="pl-4 flex flex-col gap-2.5">
+            <p class="text-xs text-mute">Estimasi jam efektif penyinaran matahari penuh per hari</p>
+
+            <div class="grid grid-cols-2 mobile:grid-cols-4 gap-2" role="radiogroup" aria-label="Pilihan Sun Hour">
+              ${HYBRID_SUN_HOUR_OPTIONS.map(opt => {
+                const isSelected = current.sunHour === opt.value;
+                return `
+                  <label for="radio-sunhour-${String(opt.value).replace('.', '_')}" class="cursor-pointer block">
+                    <input type="radio"
+                      id="radio-sunhour-${String(opt.value).replace('.', '_')}"
+                      name="sunHour"
+                      value="${opt.value}"
+                      class="sr-only peer"
+                      ${isSelected ? 'checked' : ''}>
+                    <div class="sunhour-card min-h-touch py-2.5 px-2 rounded-sm border text-center transition-all select-none peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-primary peer-focus-visible:outline-offset-2 ${
+                      isSelected
+                        ? 'border-2 border-primary bg-ink text-on-dark font-bold'
+                        : 'border-hairline bg-surface-soft text-ink hover:border-hairline-strong'
+                    }">
+                      <span class="text-sm mobile:text-base font-bold block tabular-nums">${opt.label}</span>
+                      <span class="sunhour-sub text-[11px] font-medium block mt-0.5 ${
+                        isSelected ? 'text-primary' : 'text-mute'
+                      }">${opt.sub}</span>
+                    </div>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
     </form>
   `;
 
@@ -767,6 +817,30 @@ export function renderHybridForm(container, state = {}, onChange = () => {}) {
         }
         if (dim) {
           dim.className = `panel-dim text-[11px] font-medium block mt-0.5 tabular-nums ${
+            r.checked ? 'text-primary' : 'text-mute'
+          }`;
+        }
+      });
+      emitChange();
+    });
+  });
+
+  // 8. Sun Hour Radio Cards
+  container.querySelectorAll('input[name="sunHour"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      current.sunHour = Number(radio.value) || HYBRID_TECH_CONFIG.PSH_HOURS;
+      container.querySelectorAll('input[name="sunHour"]').forEach(r => {
+        const card = r.parentElement?.querySelector('.sunhour-card');
+        const sub = r.parentElement?.querySelector('.sunhour-sub');
+        if (card) {
+          card.className = `sunhour-card min-h-touch py-2.5 px-2 rounded-sm border text-center transition-all select-none peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-primary peer-focus-visible:outline-offset-2 ${
+            r.checked
+              ? 'border-2 border-primary bg-ink text-on-dark font-bold'
+              : 'border-hairline bg-surface-soft text-ink hover:border-hairline-strong'
+          }`;
+        }
+        if (sub) {
+          sub.className = `sunhour-sub text-[11px] font-medium block mt-0.5 ${
             r.checked ? 'text-primary' : 'text-mute'
           }`;
         }

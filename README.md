@@ -1,15 +1,17 @@
 # Kalkulator Energi Surya Interaktif PT. Indogreen Technology And Management
 
-Aplikasi web mandiri (*standalone web application*) berstandar rekayasa (*engineering-grade*) untuk simulasi kapasitas teknis, estimasi penghematan tagihan listrik PLN, kepatuhan batas legal rekening minimum, dan analisis kelayakan investasi PLTS serta sistem baterai cadangan anti-padam di Indonesia.
+Aplikasi web mandiri (_standalone web application_) berstandar rekayasa (_engineering-grade_) untuk simulasi kapasitas teknis, estimasi penghematan tagihan listrik PLN, kepatuhan batas legal rekening minimum, dan analisis kelayakan investasi PLTS serta sistem baterai cadangan anti-padam di Indonesia.
 
 ---
 
 ## 1. Ikhtisar & Mode Simulasi
 
-Aplikasi ini dirancang untuk penggunaan publik, konsultasi teknis sales engineer, hingga terminal anjungan pameran (*kiosk booth*) dengan kalkulasi reaktif instan (*real-time*) tanpa memuat ulang halaman.
+Aplikasi ini dirancang untuk penggunaan publik, konsultasi teknis sales engineer, hingga terminal anjungan pameran (_kiosk booth_) dengan kalkulasi reaktif instan (_real-time_) tanpa memuat ulang halaman.
 
 ### Mode Utama Aktif: Kalkulator PLTS Hybrid Off-Grid
+
 Antarmuka utama saat ini berfokus pada alur simulasi **PLTS Hybrid Off-Grid** 6 langkah yang terkalibrasi dengan **Tarif PLN 2026**:
+
 1. **Kategori Pelanggan:** Pilihan sektor **Residential** (Rumah Tangga) atau **Business / Commercial** (Bisnis & Industri).
 2. **Golongan Daya & Tarif PLN 2026:** Pilihan kapasitas daya dan tarif resmi PLN (subsidi & non-subsidi).
 3. **Biaya Listrik Bulanan:** Input nominal tagihan listrik bulanan untuk menghitung estimasi konsumsi energi harian (kWh/hari).
@@ -18,11 +20,13 @@ Antarmuka utama saat ini berfokus pada alur simulasi **PLTS Hybrid Off-Grid** 6 
 6. **Target Cakupan (Cover %):** Penyesuaian persentase kebutuhan energi yang ingin ditanggung oleh sistem PLTS.
 
 ### Modul Mesin Hitung Tersedia (Modular / Diarsipkan dari UI Tab)
+
 Selain mesin utama `hybrid.js`, repositori ini juga tetap mempertahankan 4 modul kalkulator spesialis beserta komponen form dan unit test-nya:
+
 - **PLTS Atap Residensial (`residential.js`):** Optimasi swakonsumsi, proteksi **Rekening Minimum PLN Permen ESDM No. 2/2024** ($40 \times \text{kVA} \times \text{Tarif per kWh}$), dan opsi baterai hybrid LiFePO4.
 - **PLTS Bisnis & Industri (`commercial.js`):** Analisis kurva beban operasional (Kantor 08–17, 1-Shift, 2-Shift, 24-Jam) dan komparasi 3 skema finansial (CAPEX Beli Putus, OPEX PPA Diskon 15%, OPEX Sewa 7 Tahun).
-- **BESS / Baterai Cadangan Anti-Padam (`battery.js`):** Sizing kapasitas baterai LiFePO4 (90% DoD, 95% efisiensi inverter), inverter darurat (*safety margin* 1.25x), dan opsi Solar PV Charger.
-- **PJUTS (`pjuts.js`):** Perhitungan daya lampu LED (20W–200W), fitur *Smart Dimming*, durasi otonomi cuaca mendung/hujan (1–3 hari), dan penghematan Tarif P-3 PLN.
+- **BESS / Baterai Cadangan Anti-Padam (`battery.js`):** Sizing kapasitas baterai LiFePO4 (90% DoD, 95% efisiensi inverter), inverter darurat (_safety margin_ 1.25x), dan opsi Solar PV Charger.
+- **PJUTS (`pjuts.js`):** Perhitungan daya lampu LED (20W–200W), fitur _Smart Dimming_, durasi otonomi cuaca mendung/hujan (1–3 hari), dan penghematan Tarif P-3 PLN.
 
 ---
 
@@ -90,6 +94,7 @@ kalkulator/
 ```
 
 ### Standar Kepatuhan Aksesibilitas (WCAG 2.1 AA) & Desain:
+
 - **Geometri Sudut:** Wajib 2px (`rounded-sm`) pada seluruh tombol, kartu, input, dan tab.
 - **Warna Brand:** INDOGREEN Green (`#00b100`) untuk tombol utama dengan **teks wajib Hitam Pekat (`#000000`)** (rasio kontras 7.34:1, lolos WCAG AAA).
 - **Touch Target:** Seluruh tombol, chips preset, dan toggle memiliki ukuran target sentuh minimal **$44 \times 44\text{ px}$**.
@@ -101,15 +106,19 @@ kalkulator/
 ## 3. Panduan Instalasi & Build
 
 ### Prasyarat
+
 - [Node.js](https://nodejs.org/) versi 18 atau lebih baru.
 
 ### Instalasi Dependensi Pengembang
+
 ```bash
 npm install
 ```
-*(Catatan: npm package hanya berisi build tools dev: `tailwindcss`, `postcss`, dan `autoprefixer`).*
+
+_(Catatan: npm package hanya berisi build tools dev: `tailwindcss`, `postcss`, dan `autoprefixer`)._
 
 ### Perintah Build Produksi
+
 ```bash
 # 1. Build CSS terkompilasi dan ter-minifikasi
 npm run build:css
@@ -122,6 +131,7 @@ npm run build
 ```
 
 ### Menjalankan Server Lokal Dev / Preview
+
 ```bash
 npm run serve
 # atau
@@ -129,13 +139,17 @@ npm start
 # atau
 npm run dev
 ```
+
 Buka peramban di: `http://localhost:3000`
 
 ### Menjalankan Seluruh Automated Test Suite
+
 ```bash
 npm test
 ```
+
 Menjalankan 75 pengujian otomatis (18 suite) mencakup:
+
 - Validasi numerik formula kelistrikan (Hybrid Off-Grid, Residensial, Komersial, BESS, PJUTS).
 - Validasi proteksi rekening minimum PLN Permen ESDM No. 2/2024.
 - Validasi orkestrasi state reaktif, rendering panel hasil, SVG QR Code & enkoding URL WhatsApp.
@@ -161,6 +175,7 @@ Proyek ini dilengkapi pipeline otomasi pengujian dan penyebaran berkesinambungan
      <user-runner> ALL=(ALL) NOPASSWD: /bin/systemctl restart kalkulator-idg.service, /usr/bin/systemctl restart kalkulator-idg.service
      ```
    - **Unit Service Systemd (`/etc/systemd/system/kalkulator-idg.service`):**
+
      ```ini
      [Unit]
      Description=Indogreen Solar Energy Calculator Service
@@ -186,8 +201,8 @@ Proyek ini dilengkapi pipeline otomasi pengujian dan penyebaran berkesinambungan
 ## 4. Panduan Penggunaan Fitur
 
 1. **Simulasi Instan (6 Langkah Hybrid Off-Grid):**
-   - Pilih kategori pelanggan (Residential / Business), golongan daya PLN, isi biaya listrik bulanan, atur proporsi pemakaian siang vs malam, dan sesuaikan target persentase cakupan (*cover*).
-   - Panel kanan akan memperbarui kebutuhan kapasitas PV (kWp), Hybrid Inverter, Baterai LiFePO4, serta profil energi secara seketika (*real-time*).
+   - Pilih kategori pelanggan (Residential / Business), golongan daya PLN, isi biaya listrik bulanan, atur proporsi pemakaian siang vs malam, dan sesuaikan target persentase cakupan (_cover_).
+   - Panel kanan akan memperbarui kebutuhan kapasitas PV (kWp), Hybrid Inverter, Baterai LiFePO4, serta profil energi secara seketika (_real-time_).
 2. **Konsultasi WhatsApp:**
    - Klik tombol hijau **"Konsultasikan via WhatsApp"**.
    - Sistem membuka aplikasi WhatsApp dengan pesan rekayasa terstruktur yang merangkum parameter teknis dan hasil sizing sistem Anda ke tim sales engineer PT. Indogreen (+62 817-0092-221 / 08170092221).

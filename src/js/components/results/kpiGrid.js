@@ -29,7 +29,7 @@ export function getKpiGridHtml({ mode, input, result }) {
     const luasAtap = result.pv?.luasAtapM2 || 0;
     const panelWidthM = result.pv?.panelWidthM || 1.2;
     const panelLengthM = result.pv?.panelLengthM || 2.4;
-    const pshJam = result.pv?.pshJam || 3.8;
+    const pshJam = result.pv?.pshJam || 3;
     const prPct = Math.round((result.pv?.performanceRatio || 0.82) * 100);
 
     const inverterKw = result.inverter?.kapasitasInverterKw || 0;
@@ -52,7 +52,7 @@ export function getKpiGridHtml({ mode, input, result }) {
         badge: '1. KAPASITAS PV',
         value: `${formatNumber(pvKwp, 2)} kWp`,
         sub: `≈ ${jumlahPanel} panel @ ${panelWp} Wp (Luas ± ${formatNumber(luasAtap, 1)} m²)`,
-        foot: `Dimensi ${panelWidthM}×${panelLengthM}m • PSH ${formatNumber(pshJam, 1)} jam/hari • PR ${prPct}%`,
+        foot: `Dimensi ${panelWidthM}×${panelLengthM}m • Sun Hour ${pshJam} jam/hari • PR ${prPct}%`,
         isHighlight: true
       },
       {
