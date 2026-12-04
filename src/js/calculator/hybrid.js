@@ -3,7 +3,7 @@
  * Solar Energy Calculator - Unified PLTS Hybrid Off-Grid Sizing Engine
  *
  * Compliant with:
- * - Hybrid Off-Grid Sizing Formula (Sun Hour 3–4.5 jam/hari, PR 82%, Panel 550–720 Wp)
+ * - Hybrid Off-Grid Sizing Formula (Sun Hour 3–4.5 jam/hari, PR 100%, Panel 550–720 Wp)
  * - Standard Hybrid Off-Grid Inverter sizing table (3 kW - 100 kW+)
  * - LiFePO4 Battery Bank sizing (DoD 85%, Efficiency 95%, Modular 5.12 kWh)
  * - PLN Tariff Table Triwulan IV 2026 (Residential R-1..R-3 & Bisnis B-1..B-3)
@@ -98,7 +98,9 @@ export function calculateHybridOffGrid(params = {}) {
   if (targetKwhHari > 0) {
     const rawPvKwp = targetKwhHari / (sunHour * HYBRID_TECH_CONFIG.PERFORMANCE_RATIO);
     jumlahPanel = Math.max(1, Math.ceil((rawPvKwp * 1000) / panelWp));
-    kapasitasPvKwp = Number(((jumlahPanel * panelWp) / 1000).toFixed(2));
+    // Potong ke 2 digit desimal tanpa pembulatan ke atas (misal 7.995 Wp -> 7,99 kWp)
+    const totalPanelWp = jumlahPanel * panelWp;
+    kapasitasPvKwp = Math.floor(totalPanelWp / 10) / 100;
     luasNetM2 = Number((jumlahPanel * panelConfig.areaM2).toFixed(2));
     luasAtapM2 = Number((luasNetM2 * HYBRID_TECH_CONFIG.ROOF_MARGIN_FACTOR).toFixed(1));
   }

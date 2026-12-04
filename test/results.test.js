@@ -213,18 +213,19 @@ describe('Results Panel Visualizations (Phase 6)', () => {
   test('Hybrid Off-Grid mode: renders Hero, 3 Technical Cards, Energy Profile, CTA without deferred price/timeline slots', () => {
     const heroHtml = getHeroCardHtml({ mode: 'hybrid', input: hybridInput, result: hybridResult });
     assert.ok(heroHtml.includes('REKOMENDASI KAPASITAS PLTS HYBRID-OFFGRID'));
-    assert.ok(heroHtml.includes('23,98 kWp'));
-    assert.ok(heroHtml.includes('39 Panel @ 615 Wp'));
+    assert.ok(heroHtml.includes('19,68 kWp'));
+    assert.ok(heroHtml.includes('32 Panel @ 615 Wp'));
     assert.ok(heroHtml.includes('Sun Hour 3 jam/hari'));
-    assert.ok(heroHtml.includes('25 kW'));
+    assert.ok(heroHtml.includes('20 kW'));
     assert.ok(heroHtml.includes('45 kWh'));
     assert.ok(heroHtml.includes('KEBUTUHAN LUAS ATAP'));
-    assert.ok(heroHtml.includes('113,4 m²'));
+    assert.ok(heroHtml.includes('93,1 m²'));
 
     const kpiHtml = getKpiGridHtml({ mode: 'hybrid', input: hybridInput, result: hybridResult });
     assert.ok(kpiHtml.includes('1. KAPASITAS PV'));
-    assert.ok(kpiHtml.includes('Luas ± 113,4 m²'));
+    assert.ok(kpiHtml.includes('Luas ± 93,1 m²'));
     assert.ok(kpiHtml.includes('Sun Hour 3 jam/hari'));
+    assert.ok(kpiHtml.includes('PR 100%'));
     assert.ok(kpiHtml.includes('2. KAPASITAS INVERTER'));
     assert.ok(kpiHtml.includes('3. KAPASITAS BATTERY'));
     assert.ok(!kpiHtml.includes('PERKIRAAN HARGA'));
@@ -236,7 +237,7 @@ describe('Results Panel Visualizations (Phase 6)', () => {
     assert.ok(profileHtml.includes('Spesifikasi Modul Surya'));
     assert.ok(profileHtml.includes('615 Wp'));
     assert.ok(profileHtml.includes('Kebutuhan Panel & Luas Atap'));
-    assert.ok(profileHtml.includes('113,4 m²'));
+    assert.ok(profileHtml.includes('93,1 m²'));
 
     const mockContainer = {
       innerHTML: '',

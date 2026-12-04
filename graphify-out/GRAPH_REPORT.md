@@ -1,7 +1,7 @@
-# Graph Report - kalkulator  (2026-12-02)
+# Graph Report - kalkulator  (2026-12-04)
 
 ## Corpus Check
-- 42 files · ~344,014 words
+- 42 files · ~344,203 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 2, .example 1, .css 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `448bb724`
+- Built from commit: `16250a04`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -41,16 +41,16 @@
 10. `createQrMatrix()` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `calculateHybridOffGrid()` --calls--> `getHybridTariffOption()`  [EXTRACTED]
+  src/js/calculator/hybrid.js → src/js/calculator/constants.js
+- `main()` --calls--> `check_modules()`  [EXTRACTED]
+  .agents/skills/docs-governance/scripts/audit-docs.py → .agents/skills/docs-governance/scripts/module_audit.py
+- `initApp()` --calls--> `generateWhatsAppUrl()`  [EXTRACTED]
+  src/js/app.js → src/js/utils/whatsapp.js
 - `mountActiveForm()` --calls--> `renderBatteryForm()`  [EXTRACTED]
   src/js/app.js → src/js/components/forms/batteryForm.js
 - `mountActiveForm()` --calls--> `renderHybridForm()`  [EXTRACTED]
   src/js/app.js → src/js/components/forms/hybridForm.js
-- `updateCalculation()` --calls--> `renderResults()`  [EXTRACTED]
-  src/js/app.js → src/js/components/results/index.js
-- `updateCalculation()` --calls--> `generateWhatsAppUrl()`  [EXTRACTED]
-  src/js/app.js → src/js/utils/whatsapp.js
-- `initApp()` --calls--> `generateWhatsAppUrl()`  [EXTRACTED]
-  src/js/app.js → src/js/utils/whatsapp.js
 
 ## Import Cycles
 - None detected.

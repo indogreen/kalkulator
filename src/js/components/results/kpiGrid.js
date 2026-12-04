@@ -30,7 +30,7 @@ export function getKpiGridHtml({ mode, input, result }) {
     const panelWidthM = result.pv?.panelWidthM || 1.2;
     const panelLengthM = result.pv?.panelLengthM || 2.4;
     const pshJam = result.pv?.pshJam || 3;
-    const prPct = Math.round((result.pv?.performanceRatio || 0.82) * 100);
+    const prPct = Math.round((result.pv?.performanceRatio || 1.0) * 100);
 
     const inverterKw = result.inverter?.kapasitasInverterKw || 0;
     const inverterW = result.inverter?.kapasitasInverterW || 0;

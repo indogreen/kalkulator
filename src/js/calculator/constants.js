@@ -524,7 +524,7 @@ export const HYBRID_SUN_HOUR_OPTIONS = Object.freeze([
 
 export const HYBRID_TECH_CONFIG = Object.freeze({
   PSH_HOURS: 3,                 // Default Peak Sun Hours (jam/hari) - pilihan: 3, 3.5, 4, 4.5
-  PERFORMANCE_RATIO: 0.82,      // Efisiensi sistem keseluruhan (82%)
+  PERFORMANCE_RATIO: 1.0,       // Performance Ratio PV 100% (Sun Hour efektif langsung)
   PANEL_WP_DEFAULT: 615,        // Kapasitas default modul surya (615 Wp)
   PANEL_WP: 615,                // Fallback default
   ROOF_MARGIN_FACTOR: 1.01,     // Margin instalasi luas atap 1%
