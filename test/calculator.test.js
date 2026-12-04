@@ -588,14 +588,14 @@ describe('Unified Hybrid Off-Grid Engine (hybrid.js)', () => {
     assert.deepEqual(options45.map(o => o.unitKwh), [5, 15]);
     assert.deepEqual(options45.map(o => o.count), [9, 3]);
 
-    // Default 1 Juta (output baterai 20 kWh, PV 13 panel @ 615 Wp = 7.995 -> 8.00 kWp, PR 100%):
+    // Default 1 Juta (output baterai 20 kWh, PV 13 panel @ 615 Wp = 7.995 Wp -> 7.99 kWp tanpa pembulatan, PR 100%):
     // Opsi 1: 4 unit @ 5 kWh
     const res1Jt5 = calculateHybridOffGrid({
       biayaBulanan: 1000000,
       batteryUnitKwh: 5
     });
     assert.equal(res1Jt5.pv.jumlahPanel, 13);
-    assert.equal(res1Jt5.pv.kapasitasPvKwp, 8);
+    assert.equal(res1Jt5.pv.kapasitasPvKwp, 7.99);
     assert.equal(res1Jt5.inverter.kapasitasInverterKw, 8);
     assert.equal(res1Jt5.battery.kapasitasBatteryKwh, 20);
     assert.equal(res1Jt5.battery.jumlahModulBattery, 4);
