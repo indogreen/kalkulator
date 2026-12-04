@@ -3,7 +3,7 @@
  * Solar Energy Calculator - Unified PLTS Hybrid Off-Grid Sizing Engine
  *
  * Compliant with:
- * - Hybrid Off-Grid Sizing Formula (Sun Hour 3–4.5 jam/hari, PR 82%, Panel 550–720 Wp)
+ * - Hybrid Off-Grid Sizing Formula (Sun Hour 3–4.5 jam/hari, PR 100%, Panel 550–720 Wp)
  * - Standard Hybrid Off-Grid Inverter sizing table (3 kW - 100 kW+)
  * - LiFePO4 Battery Bank sizing (DoD 85%, Efficiency 95%, Modular 5.12 kWh)
  * - PLN Tariff Table Triwulan IV 2026 (Residential R-1..R-3 & Bisnis B-1..B-3)

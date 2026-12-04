@@ -649,3 +649,17 @@ Ketika Anda siap memulai proses implementasi kode:
    - **Profil Energi Pelanggan**: Menyertakan detail unit terpilih dan daftar opsi konfigurasi simetris yang tersedia.
    - **WhatsApp Hotline Generator**: Mengirim rincian rekomendasi baterai simetris terpilih beserta opsi alternatif simetrisnya ke tim sales engineering PT. Indogreen.
 
+---
+
+## 9. Kalibrasi Sun Hour Pilihan & PV Performance Ratio 100%
+
+> **Status:** Selesai Diimplementasikan (Completed) ✅
+
+1. **Field ke-8 Sun Hour (`HYBRID_SUN_HOUR_OPTIONS`)**:
+   - Pilihan Sun Hour (`3`, `3.5`, `4`, `4.5` jam/hari) dengan default **3 jam/hari**.
+2. **Kalibrasi Performance Ratio PV menjadi 100% (`HYBRID_TECH_CONFIG.PERFORMANCE_RATIO = 1.0`)**:
+   - Sun Hour merepresentasikan jam penyinaran efektif bersih per hari sehingga kebutuhan PV dihitung langsung:
+     $$\text{Jumlah Panel} = \left\lceil \frac{\text{Target kWh/hari}}{\text{Sun Hour} \times 1.0} \times \frac{1000}{\text{Wp terpilih}} \right\rceil$$
+   - Kapasitas PV (`kapasitasPvKwp`) diformat dengan **2 digit di belakang koma** (`toFixed(2)`).
+   - Contoh kondisi default (`Rp 1.000.000`, `R-1 1.300 VA`, `Cover 100%`, `Sun Hour 3 jam`, `Panel 615 Wp`): `23.072,84 Wh / 3 = 7.690,9 Wp` → `ceil(12,505) = 13 panel` (`13 × 615 = 7.995 Wp` → **`8,00 kWp`**), inverter **`8 kW`**, baterai **`20 kWh`**.
+

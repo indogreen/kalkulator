@@ -90,10 +90,11 @@ describe('Reactive State Orchestration (Phase 7)', () => {
     setActiveMode('hybrid');
     const hybridResult = calculateCurrentResult();
     assert.equal(hybridResult.mode, 'hybrid');
-    assert.equal(hybridResult.pv.jumlahPanel, 16);
+    assert.equal(hybridResult.pv.jumlahPanel, 13);
+    assert.equal(hybridResult.pv.kapasitasPvKwp, 8);
     assert.equal(hybridResult.pv.panelWp, 615);
     assert.equal(hybridResult.pv.pshJam, 3);
-    assert.equal(hybridResult.inverter.kapasitasInverterKw, 10);
+    assert.equal(hybridResult.inverter.kapasitasInverterKw, 8);
     assert.equal(hybridResult.battery.jumlahModulBattery, 4);
 
     // 1. Residensial (Arsip)
